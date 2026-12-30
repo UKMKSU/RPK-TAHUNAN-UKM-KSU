@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Form Pembuatan Rencana Pelaksanaan Kegiatan (RPK) Tahunan - Puskesmas Kepulauan Seribu Utara</title>
+  <style>
+    :root {
+      --bg: #ecfdf9;
+      --card: #ffffff;
+      --soft: #f0fdfa;
+      --primary: #0d9488;
+      --primary-hover: #0f766e;
+      --border: #99f6e4;
+      --input-border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .container { max-width: 1280px; margin: 0 auto; }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 16px rgba(15, 118, 110, 0.08);
+    }
+
+    h1 { margin: 0 0 6px; font-size: 20px; color: var(--primary-hover); }
+    .subtitle { margin: 0 0 18px; font-size: 13px; color: var(--muted); }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .row-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+      background: #f8fafc;
+    }
+
+    .row-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-weight: bold;
+      color: var(--primary-hover);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    label { font-size: 12px; font-weight: bold; color: #1e293b; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--input-border);
+      border-radius: 6px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    textarea { min-height: 60px; resize: vertical; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    button {
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #fff;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    button:hover { background: var(--primary-hover); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    button.secondary {
+      background: var(--soft);
+      color: var(--primary-hover);
+      flex: 1;
+      min-width: 220px;
+      border-style: dashed;
+      border-color: var(--primary);
+    }
+
+    button.secondary:hover { background: #ccfbf1; }
+
+    button.remove-btn {
+      background: #fff;
+      color: #b91c1c;
+      border-color: #fca5a5;
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    button.remove-btn:hover { background: #fef2f2; }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: bold;
+      display: none;
+      padding: 10px 12px;
+      border-radius: 8px;
+    }
+    .status-msg.success { display: block; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .status-msg.error { display: block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .status-msg.loading { display: block; background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
+
+    .preview-wrapper {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      overflow-x: auto;
+    }
+
+    .doc-title {
+      text-align: center;
+      font-weight: bold;
+      font-size: 14px;
+      line-height: 1.45;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    table.rpk-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.5px;
+      line-height: 1.35;
+    }
+
+    table.rpk-table th,
+    table.rpk-table td {
+      border: 1px solid #000;
+      padding: 5px 6px;
+      vertical-align: top;
+      text-align: left;
+      word-break: break-word;
+    }
+
+    table.rpk-table th {
+      background: #cbd5e1;
+      text-align: center;
+      font-weight: bold;
+      vertical-align: middle;
+    }
+
+    table.rpk-table tr.col-num td {
+      text-align: center;
+      font-weight: bold;
+      background: #f1f5f9;
+    }
+
+    .ttd-section {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .ttd-box { text-align: center; }
+    .ttd-space { height: 68px; }
+    .ttd-name { font-weight: bold; text-decoration: underline; }
+    .ttd-nip { margin-top: 2px; }
+
+    @media print {
+      @page { size: A4 landscape; margin: 8mm; }
+      body { background: #fff; padding: 0; }
+      .no-print { display: none !important; }
+      .preview-wrapper { border: none; padding: 0; }
+      table.rpk-table th {
+        background: #cbd5e1 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .ttd-section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="panel no-print">
+      <h1>Form Pembuatan Rencana Pelaksanaan Kegiatan (RPK) Tahunan</h1>
+      <p class="subtitle">Puskesmas Kepulauan Seribu Utara — Cetak/Simpan PDF + Auto-Simpan Sheet &amp; Kirim Email (gizi.zahrah@gmail.com)</p>
+
+      <div class="meta-grid">
+        <div class="field">
+          <label for="instansi">Instansi</label>
+          <input type="text" id="instansi" value="PUSKESMAS KEPULAUAN SERIBU UTARA" />
+        </div>
+        <div class="field">
+          <label for="tahun">Tahun RPK Tahunan</label>
+          <input type="text" id="tahun" value="2027" />
+        </div>
+        <div class="field">
+          <label for="tempatTanggal">Tempat &amp; Tanggal</label>
+          <input type="text" id="tempatTanggal" value="Jakarta, ...." />
+        </div>
+      </div>
+
+      <div class="meta-grid">
+        <div class="field">
+          <label for="jabatanKiri">Kasatpel UKM</label>
+          <input type="text" id="jabatanKiri" value="Kepala Satuan Pelaksana UKM Puskesmas Kepulauan Seribu Utara" />
+        </div>
+        <div class="field">
+          <label for="namaKiri">Nama Kasatpel UKM</label>
+          <input type="text" id="namaKiri" value="Ika Puspita Sari" />
+        </div>
+        <div class="field">
+          <label for="nipKiri">NIP Kasatpel UKM</label>
+          <input type="text" id="nipKiri" value="198111062008012014" />
+        </div>
+      </div>
+
+      <div class="meta-grid">
+        <div class="field">
+          <label for="jabatanKanan">Nama Layanan</label>
+          <input type="text" id="jabatanKanan" value="Penanggung Jawab Layanan ...." />
+        </div>
+        <div class="field">
+          <label for="namaKanan">Nama PJ Program</label>
+          <input type="text" id="namaKanan" value=".............................................." />
+        </div>
+        <div class="field">
+          <label for="nipKanan">NIP PJ Program</label>
+          <input type="text" id="nipKanan" value=".............................................." />
+        </div>
+      </div>
+
+      <div id="rowsContainer"></div>
+
+      <div class="actions">
+        <button type="button" class="secondary" id="addRowBtn">+ Tambah Baris Kegiatan RPK Tahunan</button>
+        <button type="button" id="printAndSendBtn">Cetak / Simpan PDF</button>
+      </div>
+      <div id="statusMsg" class="status-msg"></div>
+    </div>
+
+    <div class="preview-wrapper">
+      <div class="doc-title" id="previewTitle">
+        RENCANA PELAKSANAAN KEGIATAN (RPK) TAHUNAN<br />
+        PUSKESMAS KEPULAUAN SERIBU UTARA<br />
+        TAHUN 2027
+      </div>
+
+      <table class="rpk-table">
+        <thead>
+          <tr>
+            <th rowspan="2" style="width: 34px;">No</th>
+            <th rowspan="2" style="width: 72px;">KLASTER</th>
+            <th rowspan="2" style="width: 92px;">JENIS UPAYA</th>
+            <th rowspan="2" style="width: 92px;">KEGIATAN</th>
+            <th rowspan="2" style="width: 95px;">TUJUAN</th>
+            <th rowspan="2" style="width: 85px;">SASARAN</th>
+            <th rowspan="2" style="width: 68px;">TARGET SASARAN</th>
+            <th rowspan="2" style="width: 85px;">PENANGGUNG JAWAB</th>
+            <th rowspan="2" style="width: 85px;">BULAN PELAKSANAAN</th>
+            <th rowspan="2" style="width: 95px;">KEBUTUHAN SUMBER DAYA</th>
+            <th colspan="2">RINCIAN PELAKSANAAN</th>
+            <th rowspan="2" style="width: 75px;">SUMBER ANGGARAN</th>
+            <th rowspan="2" style="width: 82px;">LINTAS SEKTOR</th>
+            <th rowspan="2" style="width: 85px;">INDIKATOR OUTPUT</th>
+            <th rowspan="2" style="width: 85px;">INDIKATOR OUTCOME</th>
+          </tr>
+          <tr>
+            <th style="width: 95px;">Nama Komponen</th>
+            <th style="width: 130px;">Rincian Volume</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="col-num">
+            <td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td colspan="2">11</td><td>12</td><td>13</td><td>14</td><td>15</td>
+          </tr>
+        </tbody>
+        <tbody id="previewBody"></tbody>
+      </table>
+
+      <div class="ttd-section" id="previewTtd">
+        <div class="ttd-box">
+          <div style="visibility:hidden;">.</div>
+          <div>Mengetahui,</div>
+          <div id="ttdJabatanKiri">Kepala Satuan Pelaksana UKM Puskesmas Kepulauan Seribu Utara</div>
+          <div class="ttd-space"></div>
+          <div class="ttd-name" id="ttdNamaKiri">Ika Puspita Sari</div>
+          <div class="ttd-nip" id="ttdNipKiri">NIP. 198111062008012014</div>
+        </div>
+        <div class="ttd-box">
+          <div id="ttdTempatTanggal">Jakarta, ....</div>
+          <div style="visibility:hidden;">.</div>
+          <div id="ttdJabatanKanan">Penanggung Jawab Layanan ....</div>
+          <div class="ttd-space"></div>
+          <div class="ttd-name" id="ttdNamaKanan">..............................................</div>
+          <div class="ttd-nip" id="ttdNipKanan">NIP. ..............................................</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzz9pAjlZE-ZjC_mDh2WL6VEZfi5hSLOEncklKSon8rgStMXClj9u8CG5rRCTiZegnTOw/exec';
+    const EMAIL_TUJUAN = 'gizi.zahrah@gmail.com';
+
+    const KLASTER_OPTIONS = ['Klaster 1', 'Klaster 2', 'Klaster 3', 'Klaster 4', 'Klaster 5'];
+    const JENIS_UPAYA_OPTIONS = [
+      'UKM Promotif', 'UKM Preventif', 'UKM Kuratif', 'UKM Rehabilitatif',
+      'UKP Promotif', 'UKP Preventif', 'UKP Kuratif', 'UKP Rehabilitatif'
+    ];
+    const SUMBER_ANGGARAN_OPTIONS = ['BLUD', 'APBD', 'Non Anggaran'];
+
+    const rowsContainer = document.getElementById('rowsContainer');
+    const previewBody = document.getElementById('previewBody');
+    const previewTitle = document.getElementById('previewTitle');
+    const instansiInput = document.getElementById('instansi');
+    const tahunInput = document.getElementById('tahun');
+    const tempatTanggalInput = document.getElementById('tempatTanggal');
+    const jabatanKiriInput = document.getElementById('jabatanKiri');
+    const namaKiriInput = document.getElementById('namaKiri');
+    const nipKiriInput = document.getElementById('nipKiri');
+    const jabatanKananInput = document.getElementById('jabatanKanan');
+    const namaKananInput = document.getElementById('namaKanan');
+    const nipKananInput = document.getElementById('nipKanan');
+    const addRowBtn = document.getElementById('addRowBtn');
+    const printAndSendBtn = document.getElementById('printAndSendBtn');
+    const statusMsg = document.getElementById('statusMsg');
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatNip(nip) {
+      const cleaned = String(nip || '').trim();
+      if (!cleaned) return '';
+      return /^nip\.?/i.test(cleaned) ? cleaned : `NIP. ${cleaned}`;
+    }
+
+    function buildSelectHtml(options, selectedValue, className) {
+      const current = options.includes(selectedValue) ? selectedValue : options[0];
+      const opts = options.map(opt =>
+        `<option value="${escapeHtml(opt)}" ${current === opt ? 'selected' : ''}>${escapeHtml(opt)}</option>`
+      ).join('');
+      return `<select class="${className}">${opts}</select>`;
+    }
+
+    function createRowCard(initial = {}) {
+      const card = document.createElement('div');
+      card.className = 'row-card';
+      card.innerHTML = `
+        <div class="row-header">
+          <span class="row-label">Kegiatan RPK Tahunan #1</span>
+          <button type="button" class="remove-btn" title="Hapus baris">Hapus</button>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label>2. Klaster</label>
+            ${buildSelectHtml(KLASTER_OPTIONS, initial.klaster || 'Klaster 3', 'f-klaster')}
+          </div>
+          <div class="field">
+            <label>3. Jenis Upaya</label>
+            ${buildSelectHtml(JENIS_UPAYA_OPTIONS, initial.upaya || 'UKM Promotif', 'f-upaya')}
+          </div>
+          <div class="field">
+            <label>4. Kegiatan</label>
+            <input type="text" class="f-kegiatan" value="${escapeHtml(initial.kegiatan || '')}" placeholder="Nama kegiatan" />
+          </div>
+
+          <div class="field">
+            <label>5. Tujuan</label>
+            <textarea class="f-tujuan" placeholder="Tujuan kegiatan">${escapeHtml(initial.tujuan || '')}</textarea>
+          </div>
+          <div class="field">
+            <label>6. Sasaran</label>
+            <input type="text" class="f-sasaran" value="${escapeHtml(initial.sasaran || '')}" placeholder="Sasaran kegiatan" />
+          </div>
+          <div class="field">
+            <label>7. Target Sasaran</label>
+            <input type="text" class="f-targetSasaran" value="${escapeHtml(initial.targetSasaran || '')}" placeholder="Target sasaran" />
+          </div>
+
+          <div class="field">
+            <label>8. Penanggung Jawab</label>
+            <input type="text" class="f-pj" value="${escapeHtml(initial.pj || '')}" placeholder="Penanggung jawab" />
+          </div>
+          <div class="field">
+            <label>9. Bulan Pelaksanaan</label>
+            <input type="text" class="f-waktu" value="${escapeHtml(initial.waktu || '')}" placeholder="Bulan Pelaksanaan" />
+          </div>
+          <div class="field">
+            <label>10. Kebutuhan Sumber Daya</label>
+            <textarea class="f-sumberDaya" placeholder="SDM, alat, bahan, media">${escapeHtml(initial.sumberDaya || '')}</textarea>
+          </div>
+
+          <div class="field">
+            <label>11a. Nama Komponen</label>
+            <input type="text" class="f-namaKomponen" value="${escapeHtml(initial.namaKomponen || '')}" placeholder="Contoh: Transport / Konsumsi" />
+          </div>
+          <div class="field">
+            <label>11b. Rincian Volume</label>
+            <textarea class="f-rincianVolume" placeholder="Contoh: 2 kali x 5 orang x Rp 18.000">${escapeHtml(initial.rincianVolume || '')}</textarea>
+          </div>
+          <div class="field">
+            <label>12. Sumber Anggaran</label>
+            ${buildSelectHtml(SUMBER_ANGGARAN_OPTIONS, initial.sumberAnggaran || 'BLUD', 'f-sumberAnggaran')}
+          </div>
+
+          <div class="field">
+            <label>13. Lintas Sektor</label>
+            <input type="text" class="f-lintasSektor" value="${escapeHtml(initial.lintasSektor || '')}" placeholder="Lintas sektor terkait" />
+          </div>
+          <div class="field">
+            <label>14. Indikator Output</label>
+            <textarea class="f-output" placeholder="Indikator output">${escapeHtml(initial.output || '')}</textarea>
+          </div>
+          <div class="field">
+            <label>15. Indikator Outcome</label>
+            <textarea class="f-outcome" placeholder="Indikator outcome">${escapeHtml(initial.outcome || '')}</textarea>
+          </div>
+        </div>
+      `;
+
+      card.querySelector('.remove-btn').addEventListener('click', () => {
+        if (rowsContainer.children.length > 1) {
+          card.remove();
+          refreshIndicesAndPreview();
+        }
+      });
+
+      card.querySelectorAll('input, select, textarea').forEach(el => {
+        el.addEventListener('input', refreshIndicesAndPreview);
+        el.addEventListener('change', refreshIndicesAndPreview);
+      });
+
+      rowsContainer.appendChild(card);
+      refreshIndicesAndPreview();
+    }
+
+    function collectData() {
+      const cards = Array.from(rowsContainer.querySelectorAll('.row-card'));
+      const rows = cards.map((card, idx) => ({
+        no: idx + 1,
+        klaster: card.querySelector('.f-klaster').value.trim(),
+        upaya: card.querySelector('.f-upaya').value.trim(),
+        kegiatan: card.querySelector('.f-kegiatan').value.trim(),
+        tujuan: card.querySelector('.f-tujuan').value.trim(),
+        sasaran: card.querySelector('.f-sasaran').value.trim(),
+        targetSasaran: card.querySelector('.f-targetSasaran').value.trim(),
+        pj: card.querySelector('.f-pj').value.trim(),
+        waktu: card.querySelector('.f-waktu').value.trim(),
+        sumberDaya: card.querySelector('.f-sumberDaya').value.trim(),
+        namaKomponen: card.querySelector('.f-namaKomponen').value.trim(),
+        rincianVolume: card.querySelector('.f-rincianVolume').value.trim(),
+        sumberAnggaran: card.querySelector('.f-sumberAnggaran').value.trim(),
+        lintasSektor: card.querySelector('.f-lintasSektor').value.trim(),
+        output: card.querySelector('.f-output').value.trim(),
+        outcome: card.querySelector('.f-outcome').value.trim()
+      }));
+
+      return {
+        instansi: instansiInput.value.trim() || 'PUSKESMAS KEPULAUAN SERIBU UTARA',
+        tahun: tahunInput.value.trim() || '2027',
+        tempatTanggal: tempatTanggalInput.value.trim(),
+        emailTujuan: EMAIL_TUJUAN,
+        jabatanKiri: jabatanKiriInput.value.trim(),
+        namaKiri: namaKiriInput.value.trim(),
+        nipKiri: nipKiriInput.value.trim(),
+        jabatanKanan: jabatanKananInput.value.trim(),
+        namaKanan: namaKananInput.value.trim(),
+        nipKanan: nipKananInput.value.trim(),
+        rows
+      };
+    }
+
+    function refreshIndicesAndPreview() {
+      const cards = Array.from(rowsContainer.querySelectorAll('.row-card'));
+      cards.forEach((card, i) => {
+        card.querySelector('.row-label').textContent = `Kegiatan RPK Tahunan #${i + 1}`;
+      });
+
+      const payload = collectData();
+      previewTitle.innerHTML =
+        `RENCANA PELAKSANAAN KEGIATAN (RPK) TAHUNAN<br />` +
+        `${escapeHtml(payload.instansi.toUpperCase())}<br />` +
+        `TAHUN ${escapeHtml(payload.tahun)}`;
+
+      document.getElementById('ttdTempatTanggal').textContent = payload.tempatTanggal;
+      document.getElementById('ttdJabatanKiri').textContent = payload.jabatanKiri;
+      document.getElementById('ttdNamaKiri').textContent = payload.namaKiri;
+      document.getElementById('ttdNipKiri').textContent = formatNip(payload.nipKiri);
+      document.getElementById('ttdJabatanKanan').textContent = payload.jabatanKanan;
+      document.getElementById('ttdNamaKanan').textContent = payload.namaKanan;
+      document.getElementById('ttdNipKanan').textContent = formatNip(payload.nipKanan);
+
+      previewBody.innerHTML = payload.rows.map(r => `
+        <tr>
+          <td style="text-align:center;">${r.no}</td>
+          <td>${escapeHtml(r.klaster)}</td>
+          <td>${escapeHtml(r.upaya)}</td>
+          <td>${escapeHtml(r.kegiatan)}</td>
+          <td>${escapeHtml(r.tujuan)}</td>
+          <td>${escapeHtml(r.sasaran)}</td>
+          <td>${escapeHtml(r.targetSasaran)}</td>
+          <td>${escapeHtml(r.pj)}</td>
+          <td>${escapeHtml(r.waktu)}</td>
+          <td>${escapeHtml(r.sumberDaya)}</td>
+          <td>${escapeHtml(r.namaKomponen)}</td>
+          <td>${escapeHtml(r.rincianVolume)}</td>
+          <td>${escapeHtml(r.sumberAnggaran)}</td>
+          <td>${escapeHtml(r.lintasSektor)}</td>
+          <td>${escapeHtml(r.output)}</td>
+          <td>${escapeHtml(r.outcome)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function showStatus(type, text) {
+      statusMsg.className = `status-msg ${type}`;
+      statusMsg.textContent = text;
+    }
+
+    printAndSendBtn.addEventListener('click', async () => {
+      const payload = collectData();
+      printAndSendBtn.disabled = true;
+      showStatus('loading', 'Menyimpan ke Google Sheets & mengirim PDF ke gizi.zahrah@gmail.com...');
+
+      try {
+        await fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        showStatus('success', 'Data tersimpan ke Google Sheets & PDF terkirim ke gizi.zahrah@gmail.com. Menyiapkan cetak/PDF...');
+      } catch (err) {
+        showStatus('error', 'Gagal kirim otomatis ke Sheet/Email (' + err.message + '). Tetap membuka cetak/PDF...');
+      } finally {
+        printAndSendBtn.disabled = false;
+      }
+
+      setTimeout(() => {
+        window.print();
+      }, 250);
+    });
+
+    addRowBtn.addEventListener('click', () => createRowCard());
+    [
+      instansiInput, tahunInput, tempatTanggalInput,
+      jabatanKiriInput, namaKiriInput, nipKiriInput,
+      jabatanKananInput, namaKananInput, nipKananInput
+    ].forEach(input => input.addEventListener('input', refreshIndicesAndPreview));
+
+    createRowCard({
+      klaster: 'Klaster 3',
+      upaya: 'UKM Promotif',
+      sumberAnggaran: 'BLUD'
+    });
+  </script>
+</body>
+</html>
