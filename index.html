@@ -89,6 +89,12 @@
       color: var(--text);
     }
 
+    input[readonly] {
+      background: #f1f5f9;
+      color: #334155;
+      cursor: not-allowed;
+    }
+
     textarea { min-height: 60px; resize: vertical; }
 
     .actions {
@@ -146,37 +152,55 @@
     .status-msg.error { display: block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
     .status-msg.loading { display: block; background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
 
+    .preview-shell {
+      background: #e2e8f0;
+      padding: 16px;
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+
     .preview-wrapper {
+      width: 297mm;
+      max-width: 100%;
+      margin: 0 auto;
       background: #fff;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      overflow-x: auto;
+      border-radius: 8px;
+      padding: 12mm 10mm;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
     }
 
     .doc-title {
       text-align: center;
       font-weight: bold;
-      font-size: 14px;
+      font-size: 13px;
       line-height: 1.45;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
       text-transform: uppercase;
     }
 
+    /* Autofit proporsional A4 Landscape */
     table.rpk-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 10.5px;
-      line-height: 1.35;
+      table-layout: auto;
+      font-size: 8px;
+      line-height: 1.28;
     }
 
     table.rpk-table th,
     table.rpk-table td {
       border: 1px solid #000;
-      padding: 5px 6px;
+      padding: 3.5px 4px;
       vertical-align: top;
       text-align: left;
-      word-break: break-word;
+      word-break: normal;
+      overflow-wrap: normal;
+    }
+
+    table.rpk-table td {
+      white-space: pre-line;
+      overflow-wrap: break-word;
     }
 
     table.rpk-table th {
@@ -184,33 +208,44 @@
       text-align: center;
       font-weight: bold;
       vertical-align: middle;
+      white-space: normal;
     }
 
     table.rpk-table tr.col-num td {
       text-align: center;
       font-weight: bold;
       background: #f1f5f9;
+      padding: 2.5px 2px;
     }
 
     .ttd-section {
-      margin-top: 28px;
+      margin-top: 22px;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 48px;
-      font-size: 12px;
-      line-height: 1.45;
+      gap: 44px;
+      align-items: start;
+      font-size: 11px;
+      line-height: 1.4;
     }
 
     .ttd-box { text-align: center; }
-    .ttd-space { height: 68px; }
+    .ttd-space { height: 54px; }
     .ttd-name { font-weight: bold; text-decoration: underline; }
     .ttd-nip { margin-top: 2px; }
 
     @media print {
-      @page { size: A4 landscape; margin: 8mm; }
+      @page { size: A4 landscape; margin: 7mm; }
       body { background: #fff; padding: 0; }
       .no-print { display: none !important; }
-      .preview-wrapper { border: none; padding: 0; }
+      .preview-shell { background: #fff; padding: 0; border-radius: 0; }
+      .preview-wrapper {
+        width: 100%;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      table.rpk-table { font-size: 7.5pt; }
       table.rpk-table th {
         background: #cbd5e1 !important;
         -webkit-print-color-adjust: exact;
@@ -228,12 +263,16 @@
 
       <div class="meta-grid">
         <div class="field">
+          <label for="pelayanan">Pelayanan</label>
+          <input type="text" id="pelayanan" placeholder="Diisi jenis pelayanan/ program" />
+        </div>
+        <div class="field">
           <label for="instansi">Instansi</label>
           <input type="text" id="instansi" value="PUSKESMAS KEPULAUAN SERIBU UTARA" />
         </div>
         <div class="field">
           <label for="tahun">Tahun RPK Tahunan</label>
-          <input type="text" id="tahun" value="2027" />
+          <input type="text" id="tahun" value="2027" readonly />
         </div>
         <div class="field">
           <label for="tempatTanggal">Tempat &amp; Tanggal</label>
@@ -244,15 +283,15 @@
       <div class="meta-grid">
         <div class="field">
           <label for="jabatanKiri">Kasatpel UKM</label>
-          <input type="text" id="jabatanKiri" value="Kepala Satuan Pelaksana UKM Puskesmas Kepulauan Seribu Utara" />
+          <input type="text" id="jabatanKiri" value="Kepala Satuan Pelaksana UKM Puskesmas Kepulauan Seribu Utara" readonly />
         </div>
         <div class="field">
           <label for="namaKiri">Nama Kasatpel UKM</label>
-          <input type="text" id="namaKiri" value="Ika Puspita Sari" />
+          <input type="text" id="namaKiri" value="Ika Puspita Sari" readonly />
         </div>
         <div class="field">
           <label for="nipKiri">NIP Kasatpel UKM</label>
-          <input type="text" id="nipKiri" value="198111062008012014" />
+          <input type="text" id="nipKiri" value="198111062008012014" readonly />
         </div>
       </div>
 
@@ -280,61 +319,63 @@
       <div id="statusMsg" class="status-msg"></div>
     </div>
 
-    <div class="preview-wrapper">
-      <div class="doc-title" id="previewTitle">
-        RENCANA PELAKSANAAN KEGIATAN (RPK) TAHUNAN<br />
-        PUSKESMAS KEPULAUAN SERIBU UTARA<br />
-        TAHUN 2027
-      </div>
-
-      <table class="rpk-table">
-        <thead>
-          <tr>
-            <th rowspan="2" style="width: 34px;">No</th>
-            <th rowspan="2" style="width: 72px;">KLASTER</th>
-            <th rowspan="2" style="width: 92px;">JENIS UPAYA</th>
-            <th rowspan="2" style="width: 92px;">KEGIATAN</th>
-            <th rowspan="2" style="width: 95px;">TUJUAN</th>
-            <th rowspan="2" style="width: 85px;">SASARAN</th>
-            <th rowspan="2" style="width: 68px;">TARGET SASARAN</th>
-            <th rowspan="2" style="width: 85px;">PENANGGUNG JAWAB</th>
-            <th rowspan="2" style="width: 85px;">BULAN PELAKSANAAN</th>
-            <th rowspan="2" style="width: 95px;">KEBUTUHAN SUMBER DAYA</th>
-            <th colspan="2">RINCIAN PELAKSANAAN</th>
-            <th rowspan="2" style="width: 75px;">SUMBER ANGGARAN</th>
-            <th rowspan="2" style="width: 82px;">LINTAS SEKTOR</th>
-            <th rowspan="2" style="width: 85px;">INDIKATOR OUTPUT</th>
-            <th rowspan="2" style="width: 85px;">INDIKATOR OUTCOME</th>
-          </tr>
-          <tr>
-            <th style="width: 95px;">Nama Komponen</th>
-            <th style="width: 130px;">Rincian Volume</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr class="col-num">
-            <td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td colspan="2">11</td><td>12</td><td>13</td><td>14</td><td>15</td>
-          </tr>
-        </tbody>
-        <tbody id="previewBody"></tbody>
-      </table>
-
-      <div class="ttd-section" id="previewTtd">
-        <div class="ttd-box">
-          <div style="visibility:hidden;">.</div>
-          <div>Mengetahui,</div>
-          <div id="ttdJabatanKiri">Kepala Satuan Pelaksana UKM Puskesmas Kepulauan Seribu Utara</div>
-          <div class="ttd-space"></div>
-          <div class="ttd-name" id="ttdNamaKiri">Ika Puspita Sari</div>
-          <div class="ttd-nip" id="ttdNipKiri">NIP. 198111062008012014</div>
+    <div class="preview-shell">
+      <div class="preview-wrapper">
+        <div class="doc-title" id="previewTitle">
+          RENCANA PELAKSANAAN KEGIATAN (RPK) TAHUNAN PELAYANAN ....<br />
+          PUSKESMAS KEPULAUAN SERIBU UTARA<br />
+          TAHUN 2027
         </div>
-        <div class="ttd-box">
-          <div id="ttdTempatTanggal">Jakarta, ....</div>
-          <div style="visibility:hidden;">.</div>
-          <div id="ttdJabatanKanan">Penanggung Jawab Layanan ....</div>
-          <div class="ttd-space"></div>
-          <div class="ttd-name" id="ttdNamaKanan">..............................................</div>
-          <div class="ttd-nip" id="ttdNipKanan">NIP. ..............................................</div>
+
+        <table class="rpk-table">
+          <thead>
+            <tr>
+              <th rowspan="2">No</th>
+              <th rowspan="2">KLASTER</th>
+              <th rowspan="2">JENIS UPAYA</th>
+              <th rowspan="2">KEGIATAN</th>
+              <th rowspan="2">TUJUAN</th>
+              <th rowspan="2">SASARAN</th>
+              <th rowspan="2">TARGET SASARAN</th>
+              <th rowspan="2">PENANGGUNG JAWAB</th>
+              <th rowspan="2">BULAN PELAKSANAAN</th>
+              <th rowspan="2">KEBUTUHAN SUMBER DAYA</th>
+              <th colspan="2">RINCIAN PELAKSANAAN</th>
+              <th rowspan="2">SUMBER ANGGARAN</th>
+              <th rowspan="2">LINTAS SEKTOR</th>
+              <th rowspan="2">INDIKATOR OUTPUT</th>
+              <th rowspan="2">INDIKATOR OUTCOME</th>
+            </tr>
+            <tr>
+              <th>Nama Komponen</th>
+              <th>Rincian Volume</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="col-num">
+              <td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td colspan="2">11</td><td>12</td><td>13</td><td>14</td><td>15</td>
+            </tr>
+          </tbody>
+          <tbody id="previewBody"></tbody>
+        </table>
+
+        <div class="ttd-section" id="previewTtd">
+          <div class="ttd-box">
+            <div style="visibility:hidden;">.</div>
+            <div>Mengetahui,</div>
+            <div id="ttdJabatanKiri">Kepala Satuan Pelaksana UKM Puskesmas Kepulauan Seribu Utara</div>
+            <div class="ttd-space"></div>
+            <div class="ttd-name" id="ttdNamaKiri">Ika Puspita Sari</div>
+            <div class="ttd-nip" id="ttdNipKiri">NIP. 198111062008012014</div>
+          </div>
+          <div class="ttd-box">
+            <div id="ttdTempatTanggal">Jakarta, ....</div>
+            <div style="visibility:hidden;">.</div>
+            <div id="ttdJabatanKanan">Penanggung Jawab Layanan ....</div>
+            <div class="ttd-space"></div>
+            <div class="ttd-name" id="ttdNamaKanan">..............................................</div>
+            <div class="ttd-nip" id="ttdNipKanan">NIP. ..............................................</div>
+          </div>
         </div>
       </div>
     </div>
@@ -354,6 +395,7 @@
     const rowsContainer = document.getElementById('rowsContainer');
     const previewBody = document.getElementById('previewBody');
     const previewTitle = document.getElementById('previewTitle');
+    const pelayananInput = document.getElementById('pelayanan');
     const instansiInput = document.getElementById('instansi');
     const tahunInput = document.getElementById('tahun');
     const tempatTanggalInput = document.getElementById('tempatTanggal');
@@ -503,13 +545,14 @@
       }));
 
       return {
+        pelayanan: pelayananInput.value.trim(),
         instansi: instansiInput.value.trim() || 'PUSKESMAS KEPULAUAN SERIBU UTARA',
-        tahun: tahunInput.value.trim() || '2027',
+        tahun: '2027',
         tempatTanggal: tempatTanggalInput.value.trim(),
         emailTujuan: EMAIL_TUJUAN,
-        jabatanKiri: jabatanKiriInput.value.trim(),
-        namaKiri: namaKiriInput.value.trim(),
-        nipKiri: nipKiriInput.value.trim(),
+        jabatanKiri: 'Kepala Satuan Pelaksana UKM Puskesmas Kepulauan Seribu Utara',
+        namaKiri: 'Ika Puspita Sari',
+        nipKiri: '198111062008012014',
         jabatanKanan: jabatanKananInput.value.trim(),
         namaKanan: namaKananInput.value.trim(),
         nipKanan: nipKananInput.value.trim(),
@@ -523,9 +566,16 @@
         card.querySelector('.row-label').textContent = `Kegiatan RPK Tahunan #${i + 1}`;
       });
 
+      tahunInput.value = '2027';
+      jabatanKiriInput.value = 'Kepala Satuan Pelaksana UKM Puskesmas Kepulauan Seribu Utara';
+      namaKiriInput.value = 'Ika Puspita Sari';
+      nipKiriInput.value = '198111062008012014';
+
       const payload = collectData();
+      const pelayananLabel = payload.pelayanan ? payload.pelayanan.toUpperCase() : '....';
+
       previewTitle.innerHTML =
-        `RENCANA PELAKSANAAN KEGIATAN (RPK) TAHUNAN<br />` +
+        `RENCANA PELAKSANAAN KEGIATAN (RPK) TAHUNAN PELAYANAN ${escapeHtml(pelayananLabel)}<br />` +
         `${escapeHtml(payload.instansi.toUpperCase())}<br />` +
         `TAHUN ${escapeHtml(payload.tahun)}`;
 
@@ -590,8 +640,7 @@
 
     addRowBtn.addEventListener('click', () => createRowCard());
     [
-      instansiInput, tahunInput, tempatTanggalInput,
-      jabatanKiriInput, namaKiriInput, nipKiriInput,
+      pelayananInput, instansiInput, tempatTanggalInput,
       jabatanKananInput, namaKananInput, nipKananInput
     ].forEach(input => input.addEventListener('input', refreshIndicesAndPreview));
 
